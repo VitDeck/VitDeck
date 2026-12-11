@@ -10,7 +10,7 @@ namespace VitDeck.Validator.Test
         [TestCase(LightType.Directional, new[] { LightmapBakeType.Baked })]
         [TestCase(LightType.Spot, new[] { LightmapBakeType.Mixed })]
         [TestCase(LightType.Point, new[] { LightmapBakeType.Baked })]
-        [TestCase(LightType.Area, new[] { LightmapBakeType.Baked })]
+        [TestCase(LightType.Rectangle, new[] { LightmapBakeType.Baked })]
         [TestCase(LightType.Directional, new LightmapBakeType[] { })]
         public void TestValidate(LightType type, LightmapBakeType[] unusableBakeTypes)
         {

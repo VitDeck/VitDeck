@@ -10,7 +10,7 @@ namespace VitDeck.Validator.Test
     {
         [TestCase(LightType.Point, new[] { LightmapBakeType.Baked, LightmapBakeType.Mixed })]
         [TestCase(LightType.Spot, new[] { LightmapBakeType.Baked, LightmapBakeType.Mixed })]
-        [TestCase(LightType.Area, new[] { LightmapBakeType.Baked })]
+        [TestCase(LightType.Rectangle, new[] { LightmapBakeType.Baked })]
         public void TestValidate(LightType type, LightmapBakeType[] bakeTypes)
         {
             var rule = new LightConfigRule(string.Format("{0}Lightの設定が制限に従っていることを検証するルール", type), type, bakeTypes);
@@ -110,7 +110,7 @@ namespace VitDeck.Validator.Test
             Debug.Log(result.Issues[3].solution);
         }
 
-        [TestCase(LightType.Area, new[] { LightmapBakeType.Baked }, 0, 30, 0, 10, 0, 15)]
+        [TestCase(LightType.Rectangle, new[] { LightmapBakeType.Baked }, 0, 30, 0, 10, 0, 15)]
         public void TestValidateErrorAreaDetail(
             LightType type,
             LightmapBakeType[] bakeTypes,

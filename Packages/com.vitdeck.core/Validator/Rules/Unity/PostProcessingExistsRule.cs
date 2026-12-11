@@ -40,8 +40,7 @@ namespace VitDeck.Validator
             bool packageExists = false;
             foreach (var package in _request.Result)
             {
-                if (package.name == "com.unity.postprocessing" &&
-                    package.status == PackageStatus.Available)
+                if (package.name == "com.unity.postprocessing")
                 {
                     packageExists = true;
                 }
