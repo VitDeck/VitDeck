@@ -8,7 +8,7 @@ namespace VitDeck.Validator.Test
     public class TestLightCountLimitRule
     {
         [TestCase(LightType.Directional, 3)]
-        [TestCase(LightType.Area, 3)]
+        [TestCase(LightType.Rectangle, 3)]
         [TestCase(LightType.Spot, 3)]
         [TestCase(LightType.Point, 3)]
         public void TestValidate(LightType type, int limit)
@@ -26,7 +26,7 @@ namespace VitDeck.Validator.Test
         }
 
         [TestCase(LightType.Directional, 0, 1)]
-        [TestCase(LightType.Area, 1, 2)]
+        [TestCase(LightType.Rectangle, 1, 2)]
         [TestCase(LightType.Spot, 1, 2)]
         [TestCase(LightType.Point, 2, 3)]
         public void TestValidateError(LightType type, int limit, int count)
